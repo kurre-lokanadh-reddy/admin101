@@ -1,0 +1,34 @@
+:host {
+    padding: 0 !important;
+    margin:0 !important;
+    background: transparent !important;
+}
+.org-horizon-main{
+    margin: 0;
+    height: 100%;
+    display: flex;
+    overflow: hidden; 
+}
+
+.navigation-container {
+    background-color: whitesmoke;
+    min-width:200px;
+    border-radius: 1rem;
+    border: 1px solid #625d5d;
+    max-width: 200px;
+    overflow-y: auto;
+}
+
+.content-container{
+    margin-left: 0.5rem;
+    flex: 1; 
+    overflow-y: auto; 
+}
+
+.navigation-highlight{
+    margin-top: 6px;
+    display:block;
+    border-width: 1px 0;
+    border-style: solid;
+    border-color: #625d5d;
+}

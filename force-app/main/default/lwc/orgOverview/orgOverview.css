@@ -1,0 +1,83 @@
+/* Transition for the collapsible content */
+.content-visible {
+    max-height: 1000px; /* Large enough to fit content */
+    opacity: 1;
+    transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+    overflow: hidden;
+}
+
+.content-hidden {
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.5s cubic-bezier(0, 1, 0, 1), opacity 0.5s cubic-bezier(0, 1, 0, 1);
+    overflow: hidden;
+}
+
+/* Icon Container Styling */
+.icon-container {
+    background-color: #0176d3; /* Salesforce Blue */
+    border-radius: 4px;
+    padding: 4px;
+}
+
+/* Days Remaining Badge */
+.days-remaining-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #ff9a3c; /* Warning/Orange color */
+    color: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.days-count {
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.days-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+/* Stat Item Styling */
+.stat-item {
+    text-align: center;
+    border-right: 1px solid #dddbda;
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #696969;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stat-value {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: #080707;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .stat-item {
+        border-right: none;
+        border-bottom: 1px solid #dddbda;
+        padding-bottom: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-item:last-child {
+        border-bottom: none;
+    }
+}
