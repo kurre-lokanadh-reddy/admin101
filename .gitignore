@@ -5,6 +5,7 @@
 # Salesforce cache
 .sf/
 .sfdx/
+.husky/
 .localdevserver/
 deploy-options.json
 
