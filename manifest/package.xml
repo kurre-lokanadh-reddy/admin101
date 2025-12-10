@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-    <types>
+    <!--types>
         <members>Admin101</members>
         <name>CustomApplication</name>
     </types>
@@ -22,6 +22,10 @@
     </types>
     <types>
         <members>*</members>
+        <name>LightningComponentBundle</name>
+    </types-->
+    <types>
+        <members>setupAuditTrailViewer</members>
         <name>LightningComponentBundle</name>
     </types>
     <version>65.0</version>

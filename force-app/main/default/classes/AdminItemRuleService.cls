@@ -45,6 +45,23 @@ public with sharing class AdminItemRuleService {
         return lstItems;
     }
 
+    public static Map<String,AdminItemRule__c> getAdminItemRules(String objectName, String module){
+        Map<String,AdminItemRule__c> mapItems = new Map<String,AdminItemRule__c>();
+
+        //escape single quotes
+        objectName = String.escapeSingleQuotes(objectName);
+        module = String.escapeSingleQuotes(module);
+
+        if(module == null){
+            throw new CustomException('Null value for module. Please check your input.');
+        }
+
+        for(AdminItemRule__c air : [SELECT ItemLabel__c,Behavior__c,UnitCost__c,Category__c FROM AdminItemRule__c WHERE IsActive__c = TRUE AND Module__c = :module AND objectAPIName__c = :objectName LIMIT 5000 ] ){
+            mapItems.put(air.ItemLabel__c,air);
+        }
+        return mapItems;
+    }
+
     //Custom Exception class
     public class CustomException extends Exception {
 

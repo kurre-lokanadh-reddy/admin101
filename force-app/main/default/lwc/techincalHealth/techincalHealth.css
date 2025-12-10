@@ -1,0 +1,5 @@
+li{
+    color: var(--color, red);
+    font-family: var(--font-family, Arial);
+    font-style: var(--font-style, 'bold');
+}

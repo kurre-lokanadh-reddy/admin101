@@ -7,10 +7,16 @@ import hasAdmin101 from '@salesforce/customPermission/Admin101'; // future names
 
 import { getObservablePlotJS } from 'c/lPlotUtils';
 
+const THEMES = [
+    {label: 'Light', name: 'light', color: '#74a37eff', fontFamily: 'Arial', fontStyle: 'normal'},
+    {label: 'Dark', name: 'dark', color: '#000000', fontFamily: 'Arial', fontStyle: 'italic'},
+]; 
+// TODO : theme adding using the above method is a success, needs to be improved at the end. reference from (https://lwc.dev/guide/css#create-styling-hooks)
+
 import getHomeDetails from '@salesforce/apex/OrgOverviewController.getHomeDetails';
 
 export default class OrgHorizon extends LightningElement {
-    @track currentContent = 'org_overview';
+    @track currentContent = 'org_overview'; //TODO : fetch from URL parameters
     @track updatedCount = 12;
 
     currentOrgInfo = undefined;
@@ -24,6 +30,17 @@ export default class OrgHorizon extends LightningElement {
             hasAdminPermission4 &&
             hasAdmin101
         );
+    }
+
+    //THEME Is selected by the user from the UI
+    @track theme = 0;
+    get customThemeStyling() {
+        const customtheme = THEMES[this.theme];
+        return `
+            --color: ${customtheme.color}; 
+            --font-family: ${customtheme.fontFamily}; 
+            --font-style: ${customtheme.fontStyle};
+        `;
     }
 
     async connectedCallback(){

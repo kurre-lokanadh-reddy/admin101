@@ -20,12 +20,12 @@ public with sharing class OrgOverviewController {
     public static User getUserDetails(){
         return [SELECT Id,Username,Name, FirstName, LastName, Email, Profile.Name FROM User WHERE Id = :UserInfo.getUserId()];
     }
-
+    
     @AuraEnabled(cacheable=true)
-    public static LicenseUtilizationHelper.LicenceUtilizationWrapper getLicenceUtilization(){
+    public static LicenseUtilizationHelper.LicenseUtilizationWrapper getLicenseUtilization(){
         try {
-            LicenseUtilizationHelper luw = new LicenseUtilizationHelper();
-            return luw.getLicenceUtilization();
+            LicenseUtilizationHelper luw = new LicenseUtilizationHelper('License Utilization');
+            return luw.getLicenseUtilization();
         } catch (Exception e) {
             throw new AuraHandledException(e.getMessage());
         }

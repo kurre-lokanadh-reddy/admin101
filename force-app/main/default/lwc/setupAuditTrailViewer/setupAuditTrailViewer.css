@@ -1,0 +1,156 @@
+/* Main container */
+.main-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background-color: transparent;
+}
+
+/* Header & Filter Drawer */
+.header-section {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Drawer Animation */
+.filter-drawer {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 100; /* Ensure it sits on top of data */
+}
+
+.drawer-closed {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden; /* Clip while closed/closing */
+    margin-bottom: 0 !important;
+    padding: 0 1rem;
+}
+
+.drawer-open {
+    max-height: 500px; /* Large max-height to accommodate dropdowns */
+    opacity: 1;
+    overflow: visible; /* Allow dropdowns to spill out */
+    padding: 1rem;
+}
+
+
+
+/* Scroll area */
+.logs-container {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent; 
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #dddbda; 
+    border-radius: 4px;
+}
+
+/* Card Wrapper for Accordion Sections */
+.section-card {
+    background: white;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    border: 1px solid #dddbda;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.section-card:hover {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+}
+
+/* Critical Section Highlight */
+.section-card.critical-section {
+    border-color: #f5b1ad; /* Red-30 */
+    border-left: 4px solid #ea001e; /* Red-50 */
+}
+
+/* Critical Badge in Header */
+.critical-badge {
+    display: inline-flex;
+    align-items: center;
+    background-color: #ea001e;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Inner Table Styling */
+.inner-table-container {
+    padding: 0;
+}
+
+.slds-table {
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+}
+
+.slds-table thead th {
+    background-color: #fafaf9;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+/* Action Cell Styling */
+.action-cell {
+    font-weight: 600;
+    color: #080707;
+}
+
+
+
+/* Critical Row Highlight */
+.critical-row {
+    background-color: #fef1f3; /* Very light red */
+}
+.critical-row:hover > td {
+    background-color: #fceceb !important; /* Slightly darker on hover */
+}
+
+.critical-row .action-cell {
+    color: #ba0517; /* Dark Red text */
+}
+
+/* Skeleton Skeleton */
+.skeleton-card {
+    height: 48px; /* Match closed accordion height approx */
+    background-color: #f3f3f3;
+    border-radius: 4px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* Empty State */
+.empty-state img {
+    height: 150px;
+    width: auto;
+    opacity: 0.8;
+}
